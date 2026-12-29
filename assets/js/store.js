@@ -168,7 +168,7 @@
     if (!el) {
       el = document.createElement("div");
       el.id = "syncBadge";
-      el.style.cssText = "position:fixed;z-index:9999;bottom:12px;left:12px;padding:7px 12px;border-radius:999px;" +
+      el.style.cssText = "position:fixed;z-index:9999;bottom:10px;left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:999px;" +
         "font:600 12px/1 Cairo,system-ui,sans-serif;backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);" +
         "background:rgba(10,10,16,.72);color:#e8e8f0;direction:rtl;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35)";
       document.body.appendChild(el);
