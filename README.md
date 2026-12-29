@@ -1,17 +1,35 @@
-# Art Shot — live demo (static)
+# Art Shot — موقع + لوحة تحكم
 
-Static demo of the Art Shot site and dashboard. No server, no database: the pages run on GitHub Pages and the sample data lives in your browser's localStorage.
+- **الديمو (يفتح من الموبايل):** https://abdallh-tolpa.github.io/artshot-demo/
+- **الكود الكامل (سيرفر Node + Postgres):** ريبو خاص `artshot`
 
-**Live:** https://abdallh-tolpa.github.io/artshot-demo/
+## قاعدة البيانات
 
-## What works here
-- Public site in Arabic and English (RTL/LTR toggle), six services with detail pages.
-- Login with a demo account (the page lists them; one-tap quick login).
-- Dashboard: stats, orders chart, services list (add / edit / delete / activate), users list (role, disable, delete), orders with status changes, activity log. Every change is saved in localStorage and shows on the public pages too.
-- Role permissions are enforced in the demo: a staff account does not see the users screen.
+البيانات بتتحفظ في **جوجل شيت** على درايف، والموقع بيقرا ويكتب فيه عن طريق **Apps Script Web App**.
 
-## What needs the real server
-Real accounts and passwords (bcrypt), sessions, database storage, image uploads, email, and permissions that hold across devices. That is the full application, kept in a private repository.
+- الشيت: `Art Shot — قاعدة البيانات`
+- السكريبت: `Art Shot DB` (Apps Script) — الكود في `apps-script/Code.gs`
+- الرابط بينهم: `assets/js/api.js` (متغيّر `ARTSHOT_API`)
 
-Demo accounts (password `artshot123`):
-`owner@artshot.demo` · `admin@artshot.demo` · `staff@artshot.demo` · `client@artshot.demo`
+كل تاب في الشيت = جدول: `services` / `users` / `orders` / `months` / `log`.
+تعدّل صف في الشيت → الموقع يقراه في التحميل الجاي.
+
+لو النت قطع أو الشيت مش متاح، الموقع بيكمل على نسخة محلية في المتصفح وبيزامن لما يرجع.
+
+## صفحات
+
+| صفحة | إيه فيها |
+|---|---|
+| `index.html` | الموقع العام (عربي/إنجليزي) + الخدمات |
+| `services.html?s=slug` | تفاصيل خدمة |
+| `login.html` | تسجيل دخول (owner / admin / staff / client) |
+| `dashboard.html` | لوحة التحكم: إحصائيات، خدمات، مستخدمين، طلبات، سجل |
+
+## حسابات الديمو
+
+| إيميل | باسورد | صلاحية |
+|---|---|---|
+| owner@artshot.demo | artshot123 | كل حاجة |
+| admin@artshot.demo | artshot123 | كل حاجة |
+| staff@artshot.demo | artshot123 | من غير المستخدمين |
+| client@artshot.demo | artshot123 | مفيش لوحة تحكم |

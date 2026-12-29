@@ -43,6 +43,7 @@
   function boot() {
     renderServices();
     renderDetail();
+    Store.init(function () { renderServices(); renderDetail(); });
     var y = document.getElementById("year");
     if (y) y.textContent = new Date().getFullYear();
   }

@@ -262,6 +262,7 @@
     if (act === "order") { Store.setOrderStatus(id, t.value); toast(I18N.t("savedOk")); render(); }
   });
   window.addEventListener("hashchange", render);
+  document.addEventListener("artshot-sync", function () { if (user) render(); });
   document.addEventListener("langchange", render);
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -272,5 +273,6 @@
     var lg = document.getElementById("langBtn");
     if (lg) lg.onclick = function () { I18N.toggle(); };
     render();
+    Store.init(function () { render(); });
   });
 })();
