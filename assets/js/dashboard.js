@@ -60,7 +60,7 @@
       return "<tr><td>" + s.icon + " <b>" + esc(name) + "</b><div class=\"small muted\">" + esc(desc) + "</div></td>" +
         '<td><span class="pill ' + (s.active ? "ok" : "off") + '">' + I18N.t(s.active ? "on" : "off") + "</span></td>" +
         '<td><div class="row-actions">' +
-        '<button class="btn ghost sm" data-act="toggle-svc" data-id="' + s.id + '">' + I18N.t(s.active ? "off" : "on") + "</button>" +
+        '<button class="btn ghost sm" data-act="toggle-svc" data-id="' + s.id + '">' + I18N.t(s.active ? "deactivate" : "activate") + "</button>" +
         '<button class="btn ghost sm" data-act="edit-svc" data-id="' + s.id + '">' + I18N.t("edit") + "</button>" +
         '<button class="btn danger sm" data-act="del-svc" data-id="' + s.id + '">' + I18N.t("del") + "</button>" +
         "</div></td></tr>";
@@ -88,7 +88,7 @@
       return "<tr><td><b>" + esc(u.name) + "</b></td><td class=\"small muted\">" + esc(u.email) + "</td><td>" + roleCell + "</td>" +
         '<td><span class="pill ' + (u.active ? "ok" : "off") + '">' + I18N.t(u.active ? "on" : "off") + "</span></td>" +
         '<td><div class="row-actions">' +
-        (locked ? "" : '<button class="btn ghost sm" data-act="toggle-user" data-id="' + u.id + '">' + I18N.t(u.active ? "off" : "on") + "</button>" +
+        (locked ? "" : '<button class="btn ghost sm" data-act="toggle-user" data-id="' + u.id + '">' + I18N.t(u.active ? "deactivate" : "activate") + "</button>" +
           '<button class="btn danger sm" data-act="del-user" data-id="' + u.id + '">' + I18N.t("del") + "</button>") +
         "</div></td></tr>";
     }).join("");
